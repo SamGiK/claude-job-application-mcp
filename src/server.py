@@ -1,4 +1,3 @@
-
 import json
 import os
 from contextlib import asynccontextmanager
@@ -9,8 +8,8 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.routing import Mount, Route
 
-from auth import verify_token
-from database import (
+from src.auth import verify_token
+from src.database import (
     initialize_database,
     add_job as db_add_job,
     list_jobs as db_list_jobs,
@@ -103,7 +102,7 @@ async def log_application_status(
         return "Invalid status. Choose an allowed tracking status."
 
     import aiosqlite
-    from database import DATABASE_PATH
+    from src.database import DATABASE_PATH
 
     async with aiosqlite.connect(DATABASE_PATH) as db:
         cursor = await db.execute(
